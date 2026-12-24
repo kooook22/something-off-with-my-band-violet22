@@ -1,0 +1,13 @@
+{
+  "name": "band-os-live-demo",
+  "version": "7.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node src/build.cjs",
+    "test": "npm run build && node src/test.cjs && node src/test-rhythm.cjs && node src/test-tour.cjs && node src/test-cast.cjs && node src/test-audit.cjs && node src/test-endings.cjs",
+    "film": "npm run build && node src/film.cjs && node src/film.cjs --tour"
+  },
+  "devDependencies": {
+    "playwright-core": "1.61.1"
+  }
+}

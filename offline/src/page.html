@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>我的乐队不太对劲 · 三日排练</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<canvas id="city" aria-hidden="true"></canvas>
+<main>
+<header>
+<div class="logo"><i data-icon="soundwave"></i><h1>我的乐队<span>不太对劲</span></h1></div>
+<nav>
+<button id="team" hidden title="排练与演出阵容" aria-label="排练与演出阵容">阵容</button>
+<button id="help" title="玩法与音频" aria-label="玩法与音频" data-icon="help"></button>
+<button id="mute" title="静音" aria-label="静音" data-icon="sound"></button>
+<button id="pause" title="暂停" aria-label="暂停" data-icon="pause"></button>
+</nav>
+</header>
+<section class="machine">
+<div class="toolbar">
+<button id="mode" class="onair"><b></b><span id="lamp">三日排练</span> ⇄</button>
+<div id="days">第 <strong>1</strong> 天 <small>/ 3</small></div>
+<div id="energy">行动 <span id="cells"></span></div>
+</div>
+<section id="duos" hidden>
+<button id="partners" aria-label="查看今日搭档"><canvas id="partnerA" width="48" height="48"></canvas><canvas id="partnerB" width="48" height="48"></canvas>
+<span id="mission"></span></button>
+<button id="book"></button>
+</section>
+<div class="screen">
+<canvas id="stage" width="1152" height="648" aria-label="点小人互动。台上依次是千早爱音、长崎素世、高松灯、椎名立希、要乐奈。台下是若叶睦和丰川祥子。"></canvas>
+<button id="coda" hidden></button>
+<div class="freeze" hidden><button id="continue">继续排练</button></div>
+<div class="pop" hidden></div>
+
+</div>
+<div id="meters"></div>
+<div class="desk">
+<div id="readout">
+<div class="portrait"><canvas id="head" width="48" height="48"></canvas></div>
+<div aria-live="polite" class="talk">
+<div class="notice"><strong id="headline"></strong><div id="gain"></div></div>
+<div id="message"></div>
+</div>
+</div>
+<div id="gig" hidden><button class="primary" id="perform"></button></div>
+<div id="keys">
+<button data-act="close"><i data-icon="heart"></i><span>靠近点</span></button>
+<button data-act="play"><i data-icon="music"></i><span>合奏</span></button>
+<button data-act="wild"><i data-icon="bolt"></i><span>整活</span></button>
+<button data-act="bag"><i data-icon="bag"></i><span>道具</span></button>
+<button data-act="call"><i data-icon="phone"></i><span>请嘉宾</span></button>
+<button data-act="spring"><i data-icon="flower"></i><span>春日影</span></button>
+</div>
+</div>
+<div id="rail" hidden>
+<div class="rTop"><strong id="rSong"></strong><small id="rName"></small><span id="rGoal"></span><b id="rScore"></b></div>
+<div class="timeline"><div id="rMeter"></div></div>
+<div id="rSkills"></div><div id="trackGrid"></div><strong id="result"></strong>
+</div></section>
+<footer>
+<button id="reset"><i data-icon="reset"></i>重开</button>
+<span id="footnote">点小人互动 · 点状态看效果</span>
+<button id="album"><i data-icon="ticket"></i><span id="count"></span></button>
+</footer>
+</main>
+<dialog id="sheet">
+<div class="panelTitle"><strong id="panelTitle"></strong><button id="dismiss" aria-label="关闭" data-icon="cross"></button></div>
+<section id="content"></section>
+</dialog>
+<input id="music" type="file" accept="audio/*" hidden>
+<script>const DEFAULT_TOUR=/*MODE*/false;/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
