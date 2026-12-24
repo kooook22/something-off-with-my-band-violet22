@@ -1,0 +1,48 @@
+.vroot{height:100vh;display:flex;flex-direction:column;background:linear-gradient(155deg,#211833,#493361 60%,#231a39);color:#fff4db;overflow:hidden}
+.vwrap{display:flex;flex:1;min-height:0;flex-direction:column;width:95vw;margin:0 auto}
+.vhead,.vstatus,.vpair,.vmeters,.vgrid,.vtaps{display:flex;align-items:center;justify-content:space-between;gap:1.6vw}
+.vhead,.vstatus,.vstage,.vmeters,.vpair,.vbtn,.vcard,.vrhythm,.vfoot{flex-shrink:0}
+.vhead{font-weight:800;padding:1vw 0;}
+.vlogo{color:#ffe0a3;text-shadow:0 .6vw #8f4672}
+.vhead .vbtn,.vpair .vbtn{flex:none;min-height:8vw;padding:0 2.4vw}
+.vstatus{background:#523867;border-radius:2vw 2vw 0 0;padding:1.8vw 3vw;font-weight:bold}
+.vstage{width:100%;height:53.43vw;background:#191329}
+.vscreen{display:block;width:100%;height:100%}
+.vbuffer{position:fixed;left:-200vw;top:0;width:95vw;height:54vw;pointer-events:none}
+.vscroll{flex:1;min-height:0;height:0}
+.vmeters{background:#241b37;padding:2.6vw;border-radius:0 0 2vw 2vw}
+.vmeter{flex:1;font-weight:bold;text-align:center}
+.vbar{margin-top:1.5vw;background:#564367;height:1.7vw;border-radius:1vw;overflow:hidden}
+.vcard{background:#fff1d4;color:#38244b;margin:2vw 0;padding:2.4vw 3vw;border-radius:2vw;line-height:1.45;box-shadow:0 .7vw #21172e}
+.vtitle{color:#9b2857;font-weight:800;}
+.vpair{padding:1.5vw 2vw;border-radius:1.8vw;background:#332442;font-weight:700;margin:2vw 0}
+.vsmall{color:#ffdc94;padding-top:1vw}
+.vgrid{flex-wrap:wrap;align-items:stretch;gap:1.7vw;margin:1.7vw 0}
+.vbtn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;white-space:pre-line;flex:1 0 29%;min-height:10vw;padding:1.8vw .9vw;border-radius:1.6vw;background:#584375;color:#fff6ee;box-shadow:inset 0 .45vw #ffffff38,0 .65vw #19132a;font-weight:700;line-height:1.4}
+.vscroll>.vbtn,.song,.vbtn+.vbtn:not(.vgrid .vbtn){margin-bottom:1.7vw}
+.vbtn:active{opacity:.76}
+.gold{background:#ffda86;color:#40213c}.mint{background:#80e1ce;color:#182735}.hot{background:#ff99bc;color:#44213f}.off{color:#c9bfd7;background:#382f4a}
+.vdesc,.vlog,.vfoot{line-height:1.6;padding:2vw;color:#f2e8ff}
+.vlog{border-bottom:1px solid #755b8f}
+.vspace{height:10vw;padding-bottom:env(safe-area-inset-bottom)}
+.vrhythm{width:100%;height:79.16vw;position:relative;min-height:0;flex-shrink:1}
+.vtaps{position:absolute;inset:0;gap:0;z-index:3;touch-action:none}
+.vtap{flex:1;height:100%}
+.vfoot{text-align:center;color:#ffdc94}
+@media(min-aspect-ratio:3/5){.vstage{height:29vh}.vhead,.vstatus{padding:1vh}.vhead .vbtn{min-height:5vh}.vfoot{padding:0}}
+
+
+.vroot .vwrap{align-self:center;margin:0 auto}
+.vroot .vhead{padding:1.5vw 0}
+.vroot .vstatus,.vroot .vpair{padding:1.8vw 2.6vw}
+.vroot .vmeters{padding:2.4vw}
+.vroot .vbar{margin-top:1vw}
+.vroot .vcard{padding:2.4vw 3vw;margin:2.5vw 0}
+.vroot .vgrid,.vroot .vpair{margin:2vw 0}
+.vroot .vdesc,.vroot .vlog,.vroot .vfoot{padding:2.1vw}
+.vroot .vbtn{padding:1.4vw 1.6vw;min-height:11vw}
+.vroot .vhead .vbtn,.vroot .vpair .vbtn{padding:0 2vw;min-height:8vw}
+.vroot .vscroll .song{margin-bottom:2vw}
+.vroot .vtaps{left:0;top:0;right:0;bottom:0}
+
+.vroot .vperson{flex:1;text-align:center;border-radius:1vw;background:#423356;padding:1.2vw 0;color:#fce5bd}
