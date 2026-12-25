@@ -46,7 +46,8 @@ function renderTour(){
    $('#perform').disabled=paused
  }
  const left=3-game.state.turn%3
- if(!ending)$('#footnote').textContent=live?'D F J K · 触碰对应轨道':waiting?'选过的歌不能重唱':activeTeam.mastered?'✦ 全员合演完成':activeTeam.bonds>=2?'点舞台下方的合演键':run.step<2&&2-run.step>left?'今日来不及合演':'全员合演　♡ '+activeTeam.bonds+' / 2'
+ const stampInfo=game.tour?' · 印章 '+tour.count(0)+'/'+tour.count(1)+'/'+tour.count(2):''
+ if(!ending)$('#footnote').textContent=live?'音符落至判定线时触碰轨道（键盘 D F J K）':waiting?'选过的歌不能重唱':activeTeam.mastered?'✦ 全员合演完成'+stampInfo:activeTeam.bonds>=2?'点舞台下方的合演键'+stampInfo:run.step<2&&2-run.step>left?'今日来不及合演'+stampInfo:'合演 ♡ '+activeTeam.bonds+'/2'+stampInfo
 }
 function pairMenu(){
  const tour=game.band
@@ -154,7 +155,7 @@ function startShow(id){
  $('#rSong').textContent=song.title
  $('#rGoal').textContent='目标 '+live.goal+'%'
  $('#rName').textContent=chart.style
- $('#trackGrid').innerHTML=['D','F','J','K'].map((key,i)=>'<button data-lane="'+i+'" style="--lane:'+['#fc90bb','#7aead7','#ffcf71','#b3a6ff'][i]+'"><b>'+key+'</b></button>').join('')
+ $('#trackGrid').innerHTML=[0,1,2,3].map(i=>'<button data-lane="'+i+'" aria-label="轨道 '+(i+1)+'" style="--lane:'+['#fc90bb','#7aead7','#ffcf71','#b3a6ff'][i]+'"><b><span class="judge-box"></span><span class="pad-bar"></span></b></button>').join('')
  live.lanes=Array.from($('#trackGrid').children)
  for(const n of chart.notes){
    n.el=document.createElement('i');n.el.hidden=true
@@ -220,6 +221,21 @@ function playShow(t){
    }
  }
 }
+function abortShow(retry){
+ if(!live)return
+ const songId=live.song.id
+ live=null
+ $('#rail').hidden=true;document.body.classList.remove('playing')
+ audio.stop()
+ pause(false)
+ if(retry){
+   startShow(songId)
+ }else{
+   const tour=game.tour
+   say(activeTeam.order[2],tour.venues[tour.run.shows.length]+' · 选曲时间','已退出演奏，可重新选曲登台。')
+   refresh()
+ }
+}
 function wireTour(){
  $('#mode').onclick=showMode
  $('#team').onclick=()=>lineupMenu(false)
@@ -228,4 +244,6 @@ function wireTour(){
  $('#coda').onclick=launchCoda
  $('#perform').onclick=songMenu
  $('#trackGrid').onpointerdown=e=>{const pad=e.target.closest('[data-lane]');if(pad){e.preventDefault();strike(+pad.dataset.lane)}}
+ $('#retryGig').onclick=()=>abortShow(true)
+ $('#exitGig').onclick=()=>abortShow(false)
 }

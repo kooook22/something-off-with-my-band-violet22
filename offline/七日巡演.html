@@ -6,7 +6,7 @@
 <title>我的乐队不太对劲 · 七日巡演</title>
 <style>*{box-sizing:border-box}
 :root{color-scheme:dark;--ink:#19132f;--rim:#110f29;--paper:#fff3da;--gold:#ffd78e;--rose:#ff98b7;--aqua:#89ebd7;--violet:#c5aeff}
-body{margin:0;min-height:100svh;display:grid;place-items:center;background:#191636;color:var(--paper);font:16px/1.42 "Microsoft YaHei",system-ui,sans-serif}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#191636;color:var(--paper);font:16px/1.42 "PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
 #city{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
 main{width:min(96vw,1010px,max(536px,calc((100svh - 378px) * 1.77778)));padding:12px 0 9px}
 [hidden]{display:none!important}
@@ -32,8 +32,8 @@ nav svg,.panelTitle svg{width:16px;height:16px}
 .onair{gap:8px;letter-spacing:1.3px;font:bold 13px Consolas,monospace;color:#ffbdc9}
 .onair b{width:8px;height:8px;background:#ff6c91;box-shadow:0 0 8px #ff749b}
 #days{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
-#days strong{color:var(--gold);font:900 18px Consolas,monospace}
-#days small{color:#cbbfe0;font:700 14px Consolas}
+#days strong{color:var(--gold);font:900 18px ui-monospace,Menlo,Monaco,monospace;font-variant-numeric:tabular-nums}
+#days small{color:#cbbfe0;font:700 14px ui-monospace,Menlo,Monaco,monospace}
 #energy{gap:8px;color:#e1d9ed;font-size:13px}
 #cells{gap:5px}
 #cells i{height:16px;width:16px;color:var(--gold);filter:drop-shadow(1px 2px #231936)}
@@ -47,7 +47,7 @@ nav svg,.panelTitle svg{width:16px;height:16px}
 .meterHead{gap:6px;font-size:16px}
 .info{gap:6px}
 .info i{width:16px;height:16px;filter:drop-shadow(1px 2px #18122a)}
-.meterHead b{font:900 19px Consolas,monospace;color:var(--paper)}
+.meterHead b{font:900 19px ui-monospace,Menlo,Monaco,monospace;font-variant-numeric:tabular-nums;color:var(--paper)}
 .meterHead small{font-size:13px;font-weight:600;color:#cec3e4;margin-left:auto}
 .track{height:12px;border:2px solid var(--rim);margin-top:5px;background:#151332;position:relative}
 .track:after{position:absolute;content:'';inset:0;background:repeating-linear-gradient(to right,transparent 0 calc(5% - 2px),#19132f calc(5% - 2px) 5%)}
@@ -261,13 +261,17 @@ footer span,footer button{filter:drop-shadow(0 1px 1px #140e2e)}
 }
 #team{width:auto;padding:0 9px;color:var(--gold);font-size:14px}
 #members{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0}
-.candidate{display:flex;flex-direction:column;gap:1px;border:2px solid #cbb7ad;background:#f5e3ce;padding-block:5px 6px;border-radius:5px;font-size:14px}
-.candidate canvas{image-rendering:pixelated;width:90%;max-width:58px}
-.candidate small{font-size:10px}
-.candidate.picked{border-color:#382c55;background:#decdfa;box-shadow:0 2px #382c55}
+.candidate{display:flex;flex-direction:column;gap:2px;border:2px solid #cbb7ad;background:#f5e3ce;padding:5px 3px 6px;border-radius:6px;font-size:13px}
+.cand-av{position:relative;width:44px;height:44px;border-radius:5px;background:#5b477e;border:1.5px solid #19132f;box-shadow:inset 0 2px #7c66a4;display:grid;place-items:center;overflow:hidden}
+.candidate canvas{image-rendering:pixelated;width:40px;height:40px}
+.cand-check{display:none;position:absolute;right:1px;top:1px;width:14px;height:14px;border-radius:3px;background:#ffda81;border:1px solid #19132f;color:#19132f;font-size:10px;font-weight:900;line-height:12px;text-align:center}
+.candidate.picked .cand-check{display:block}
+.candidate small{font-size:10px;color:#6c4f84;font-weight:700}
+.candidate.picked{border-color:#2b1d45;background:#decdfa;box-shadow:0 2px #2b1d45}
 .candidate:disabled{filter:grayscale(1);opacity:.6}
 #presets{display:flex;flex-wrap:wrap;gap:6px}
-#presets button{background:#51416e;color:#fff4dc;padding:5px 8px;font-size:13px;border-radius:4px}
+#presets button{background:#51416e;color:#fff4dc;padding:5px 9px;font-size:12px;border-radius:5px;border:1.5px solid #19132f}
+#presets button.is-active{background:#ffda81;color:#2b203f;box-shadow:0 2px #19132f}
 #presets button:disabled{opacity:.55}
 #teamNote,#teamTitle{font-size:13px}
 #teamNote{line-height:24px}
@@ -317,8 +321,16 @@ body[data-theme="neon"] #city{filter:hue-rotate(-20deg) saturate(1.4)}
 .timeline{height:3px;background:#463457}
 #rMeter{height:100%;background:linear-gradient(90deg,var(--rose),var(--gold))}
 #trackGrid{display:grid;grid-template-columns:repeat(4,1fr);flex:1;margin:0 3% var(--pad);background:repeating-linear-gradient(transparent 0 calc(25% - 1px),#7866a333 calc(25% - 1px) 25%)}
+.freeze-box{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.freeze-sub{height:49px;padding:0 16px;border:2px solid var(--ink);border-radius:6px;background:#e1d4fa;color:#2b203f;font-size:16px;font-weight:900;box-shadow:inset 0 3px #fff8e070,1px 3px #241b35}
+.pager-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed #c5a694}
+.pager-btn{padding:6px 12px;border-radius:5px;border:2px solid var(--ink);background:#e1d4fa;color:#2b203f;font-size:13px;font-weight:900;box-shadow:0 2px var(--ink)}
+.pager-btn:disabled{opacity:.42}
+.pager-info{font:800 13px ui-monospace,Menlo,Monaco,monospace;font-variant-numeric:tabular-nums;color:#5b446c}
 #trackGrid button{position:relative;touch-action:none;border-inline:1px solid #7560974a;background:linear-gradient(transparent,color-mix(in srgb,var(--lane) 14%,transparent));transform:none;filter:none}
-#trackGrid b{position:absolute;top:100%;left:1%;width:98%;height:var(--pad);color:var(--lane);display:grid;place-items:center;background:#302648;font:900 21px monospace;border-top:4px solid var(--lane);box-shadow:inset 0 0 16px #17112b}
+#trackGrid b{position:absolute;top:100%;left:1%;width:98%;height:var(--pad);display:block;background:linear-gradient(#1b1433,#251c3c 55%,#16102b);border-top:4px solid var(--lane);box-shadow:0 -2px 12px color-mix(in srgb,var(--lane) 55%,transparent),inset 0 1px rgba(255,255,255,.85)}
+#trackGrid b .judge-box{position:absolute;left:7%;top:-8px;width:86%;height:12px;border-radius:4px;border:1.5px solid var(--lane);background:color-mix(in srgb,var(--lane) 18%,transparent);pointer-events:none}
+#trackGrid b .pad-bar{position:absolute;left:12%;bottom:6px;width:76%;height:2px;background:var(--lane);opacity:.8;border-radius:1px;pointer-events:none}
 #trackGrid i{position:absolute;width:86%;left:7%;height:clamp(10px,1.8svh,16px);border-radius:4px;border:2px solid #ffffff94;background:var(--lane);box-shadow:0 0 12px var(--lane);transform:translateY(-50%);pointer-events:none}
 #trackGrid i.chord:after{content:'◆';display:block;color:#3a2850;font-size:10px;line-height:9px}
 #rail #result{position:absolute;pointer-events:none;top:36%;left:50%;transform:translateX(-50%);color:#fff1a2;font:bold clamp(17px,3svh,27px) monospace;letter-spacing:2px;text-shadow:1px 2px 2px #1b1332,-1px -1px 2px #21102f}
@@ -363,7 +375,13 @@ body[data-theme="neon"] #city{filter:hue-rotate(-20deg) saturate(1.4)}
 <div class="screen">
 <canvas id="stage" width="1152" height="648" aria-label="点小人互动。台上依次是千早爱音、长崎素世、高松灯、椎名立希、要乐奈。台下是若叶睦和丰川祥子。"></canvas>
 <button id="coda" hidden></button>
-<div class="freeze" hidden><button id="continue">继续排练</button></div>
+<div class="freeze" hidden>
+<div class="freeze-box">
+<button id="continue">继续排练</button>
+<button id="retryGig" class="freeze-sub" hidden>重演本曲</button>
+<button id="exitGig" class="freeze-sub" hidden>退出演出</button>
+</div>
+</div>
 <div class="pop" hidden></div>
 
 </div>
@@ -1147,9 +1165,9 @@ function createMotion(brush) {
    const seats=show.team?.seats||[5,6]
    const present=new Set(order)
    for(let j=0;j<2;j++){
-     const p=poses[5+j],id=seats[j]??(5+j)
+     const p=poses[5+j],id=seats[j]
+     if(left||id==null||present.has(id)){p.person=id??(5+j);p.gone=true;continue}
      p.person=id
-     if(left){p.gone=true;continue}
      present.add(id)
      if(show.tap?.i===id)p.jump+=10*sin(pi*sat((t-show.tap.time)/.52))
    }
@@ -1755,26 +1773,42 @@ function makeStage(screen,newCanvas,cast){
  const smooth=t=>{let v=clamp(t);return v*v*(3-2*v)}
  const mix=(a,b,t)=>a+(b-a)*t
  const noise=(i,k=0)=>{let a=sin(i*127.1+k*311.7+45.98)*43758.5453;return a-Math.floor(a)}
+ function hex0(hex){
+  if(typeof hex==='string'&&hex[0]==='#'&&hex.length===7){
+   const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16)
+   return 'rgba('+r+','+g+','+b+',0)'
+  }
+  return 'rgba(255,255,255,0)'
+ }
  function rect(x,y,w,h,ink){if(w<=0||h<=0)return;c.fillStyle=ink;c.fillRect(round(x),round(y),round(w),round(h))}
  function line(x,y,u,v,color,size=1){
-  const steps=Math.max(1,Math.ceil(Math.abs(u-x)),Math.ceil(Math.abs(v-y)))
-  for(let i=0;i<=steps;i++)rect(mix(x,u,i/steps),mix(y,v,i/steps),size,size,color)
+  const steps=Math.max(1,Math.ceil(Math.abs(u-x)),Math.ceil(Math.abs(v-y))),s=round(size)
+  c.beginPath()
+  for(let i=0;i<=steps;i++)c.rect(round(mix(x,u,i/steps)),round(mix(y,v,i/steps)),s,s)
+  c.fillStyle=color;c.fill()
  }
  function taper(y,h,left,right,endLeft,endRight,color){
+  if(h<=0)return
+  c.beginPath()
   for(let j=0;j<h;j++){
    const x=round(mix(left,endLeft,j/h)),end=round(mix(right,endRight,j/h))
-   rect(x,y+j,end-x,1,color)
+   if(end>x)c.rect(x,round(y+j),end-x,1)
   }
+  c.fillStyle=color;c.fill()
  }
  function oval(x,y,w,h,color){
+  if(w<=0||h<=0)return
+  const y0=Math.floor(h/2)
+  c.beginPath()
   for(let j=0;j<h;j++){
    let r=round(w*.5*Math.sqrt(1-Math.pow((j+.5)/h*2-1,2)))
-   rect(x-r,y+j-Math.floor(h/2),r*2,1,color)
+   if(r>0)c.rect(round(x-r),round(y+j-y0),r*2,1)
   }
+  c.fillStyle=color;c.fill()
  }
  function glow(x,y,r,ink,alpha){
   c.save();c.globalAlpha*=alpha
-  const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,ink);g.addColorStop(1,ink+'00')
+  const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,ink);g.addColorStop(1,hex0(ink))
   c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.restore()
  }
  function grad(y,h,a,b){const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,a);g.addColorStop(1,b);rect(0,y,W,h,g)}
@@ -2038,9 +2072,17 @@ function makeStage(screen,newCanvas,cast){
   })
  }
  function stamp(runs,x,y,min=0,max=40,shift=0){
+  const fn=typeof shift==='function'
+  let cur='',open=false
   for(const [i,j,w,color] of runs){
-   if(j>=min&&j<max)rect(x+i+(typeof shift==='function'?shift(j):shift),y+j,w,1,color)
+   if(j<min||j>=max||w<=0)continue
+   if(color!==cur){
+    if(open){c.fillStyle=cur;c.fill()}
+    cur=color;c.beginPath();open=true
+   }
+   c.rect(round(x+i+(fn?shift(j):shift)),round(y+j),round(w),1)
   }
+  if(open){c.fillStyle=cur;c.fill()}
  }
  function shadow(x,y,h,j){
   const scale=1-clamp(j/24)*.44
@@ -2249,8 +2291,8 @@ function makeStage(screen,newCanvas,cast){
    out.save()
    out.setTransform(R,0,0,R,0,0)
    out.textAlign='center';out.textBaseline='middle'
-   function label(text,x,y,color,size,fam='Microsoft YaHei',bold=800){
-    out.fillStyle=color;out.font=bold+' '+(size*R)+'px "'+fam+'",sans-serif'
+   function label(text,x,y,color,size,fam='"PingFang SC","Noto Sans CJK SC",system-ui,sans-serif',bold=800){
+    out.fillStyle=color;out.font=bold+' '+(size*R)+'px '+fam
     out.save();out.scale(1/R,1/R);out.fillText(text,round(x*R),round(y*R));out.restore()
    }
    const start=e>=0
@@ -2260,7 +2302,7 @@ function makeStage(screen,newCanvas,cast){
     label('春 日 影',192,36.4,'#ffaf76',15.3)
     label('春 日 影',192,35.7,'#fff2c1',15.3)
    }else if(!start&&!poses.some(p=>p.air)){
-    out.font='italic 900 '+(17*R)+'px Arial'
+    out.font='italic 900 '+(17*R)+'px system-ui,sans-serif'
     out.save();out.scale(1/R,1/R)
     out.fillStyle='#6e50a3';out.fillText(show?.team?.logo||'MyGO!!!!!',192*R,37*R)
     out.fillStyle=show?.team?.theme==='opera'?'#ffdda1':'#c1f4ff';out.fillText(show?.team?.logo||'MyGO!!!!!',192*R,36*R)
@@ -2271,16 +2313,16 @@ function makeStage(screen,newCanvas,cast){
     if(!p||p.run||p.gone||p.turn||p.x>360||p.air||show?.live)continue
     const x=round(p.x),y=round(p.y+10)
     const id=p.person??i,color=actorColors[id]
-    out.fillStyle='#1b132df5';out.fillRect(x-21,y-6,42,12)
-    out.fillStyle=color;out.fillRect(x-21,y+6,42,1)
-    label(actorNames[id],x,y+.2,color,id===9?7.8:9)
+    out.fillStyle='rgba(27,19,45,0.96)';out.fillRect(x-22,y-6.5,44,13)
+    out.fillStyle=color;out.fillRect(x-22,y+6.5,44,1)
+    label(actorNames[id],x,y+.3,color,id===9?8.4:9.4,'"PingFang SC","Noto Sans CJK SC",system-ui,sans-serif',900)
    }
    if(!start&&show?.team&&!poses.some(p=>p.air)&&!show.cucumis){
      for(const i of [4,0,2,1,3]){
-       const id=show.team.order[i],x=homes[members[i]][0]
-       out.fillStyle='#180f26ef';out.fillRect(x-23,117,46,12)
-       out.fillStyle=actorColors[id];out.fillRect(x-23,117,46,1)
-       label(actorNames[id],x,123.6,actorColors[id],id===9?7.7:8.4)
+       const id=show.team.order[i],x=i===3?322:homes[members[i]][0]
+       out.fillStyle='rgba(24,15,38,0.95)';out.fillRect(x-24,116.5,48,13.5)
+       out.fillStyle=actorColors[id];out.fillRect(x-24,116.5,48,1.2)
+       label(actorNames[id],x,123.6,actorColors[id],id===9?8.3:9.2,'"PingFang SC","Noto Sans CJK SC",system-ui,sans-serif',900)
      }
    }
    if(e>=2.62){
@@ -2732,7 +2774,8 @@ function renderTour(){
    $('#perform').disabled=paused
  }
  const left=3-game.state.turn%3
- if(!ending)$('#footnote').textContent=live?'D F J K · 触碰对应轨道':waiting?'选过的歌不能重唱':activeTeam.mastered?'✦ 全员合演完成':activeTeam.bonds>=2?'点舞台下方的合演键':run.step<2&&2-run.step>left?'今日来不及合演':'全员合演　♡ '+activeTeam.bonds+' / 2'
+ const stampInfo=game.tour?' · 印章 '+tour.count(0)+'/'+tour.count(1)+'/'+tour.count(2):''
+ if(!ending)$('#footnote').textContent=live?'音符落至判定线时触碰轨道（键盘 D F J K）':waiting?'选过的歌不能重唱':activeTeam.mastered?'✦ 全员合演完成'+stampInfo:activeTeam.bonds>=2?'点舞台下方的合演键'+stampInfo:run.step<2&&2-run.step>left?'今日来不及合演'+stampInfo:'合演 ♡ '+activeTeam.bonds+'/2'+stampInfo
 }
 function pairMenu(){
  const tour=game.band
@@ -2840,7 +2883,7 @@ function startShow(id){
  $('#rSong').textContent=song.title
  $('#rGoal').textContent='目标 '+live.goal+'%'
  $('#rName').textContent=chart.style
- $('#trackGrid').innerHTML=['D','F','J','K'].map((key,i)=>'<button data-lane="'+i+'" style="--lane:'+['#fc90bb','#7aead7','#ffcf71','#b3a6ff'][i]+'"><b>'+key+'</b></button>').join('')
+ $('#trackGrid').innerHTML=[0,1,2,3].map(i=>'<button data-lane="'+i+'" aria-label="轨道 '+(i+1)+'" style="--lane:'+['#fc90bb','#7aead7','#ffcf71','#b3a6ff'][i]+'"><b><span class="judge-box"></span><span class="pad-bar"></span></b></button>').join('')
  live.lanes=Array.from($('#trackGrid').children)
  for(const n of chart.notes){
    n.el=document.createElement('i');n.el.hidden=true
@@ -2906,6 +2949,21 @@ function playShow(t){
    }
  }
 }
+function abortShow(retry){
+ if(!live)return
+ const songId=live.song.id
+ live=null
+ $('#rail').hidden=true;document.body.classList.remove('playing')
+ audio.stop()
+ pause(false)
+ if(retry){
+   startShow(songId)
+ }else{
+   const tour=game.tour
+   say(activeTeam.order[2],tour.venues[tour.run.shows.length]+' · 选曲时间','已退出演奏，可重新选曲登台。')
+   refresh()
+ }
+}
 function wireTour(){
  $('#mode').onclick=showMode
  $('#team').onclick=()=>lineupMenu(false)
@@ -2914,26 +2972,33 @@ function wireTour(){
  $('#coda').onclick=launchCoda
  $('#perform').onclick=songMenu
  $('#trackGrid').onpointerdown=e=>{const pad=e.target.closest('[data-lane]');if(pad){e.preventDefault();strike(+pad.dataset.lane)}}
+ $('#retryGig').onclick=()=>abortShow(true)
+ $('#exitGig').onclick=()=>abortShow(false)
 }
 
 ;
 const presets=[
- [4,0,2,1,3],[5,8,7,9,6],[2,1,0,5,6],[0,1,2,6,7],[3,4,5,7,8]
+ [4,0,2,1,3],[5,8,7,9,6],[2,1,0,5,6],[0,1,2,6,7],[3,4,5,7,8],[0,1,2,3,8],[0,2,3,4,5],[0,2,4,5,9]
 ]
-const instruments=['贝斯','鼓手','主唱','吉他','吉他','吉他','键盘','主唱 / 吉他','贝斯','鼓手']
+const instruments=['贝斯','鼓手','主唱','吉他','吉他','吉他','键盘','主唱','贝斯','鼓手']
 function lineupMenu(back=false){
  const t=game.band
  if(!t||busy||live||ending)return
  let picks=t.run.lineup.slice()
  const gone=i=>game.state.left&&(i===5||i===6)
- const grid=game.names.map((name,i)=>'<button data-choose="'+i+'" class="candidate" '+(gone(i)?'disabled':'')+'><canvas width="48" height="48"></canvas><span>'+nick[i]+'</span><small>'+(gone(i)?'已离场':instruments[i])+'</small></button>').join('')
+ const grid=game.names.map((name,i)=>'<button data-choose="'+i+'" class="candidate" '+(gone(i)?'disabled':'')+'><div class="cand-av"><canvas width="48" height="48"></canvas><span class="cand-check">✓</span></div><span>'+nick[i]+'</span><small>'+(gone(i)?'已离场':instruments[i])+'</small></button>').join('')
  const bar=presets.map((preset,n)=>'<button data-choose="set'+n+'" '+(preset.some(gone)?'disabled':'')+'>'+t.team(preset).title+'</button>').join('')
  function paint(){
+   const pickKey=picks.slice().sort((a,b)=>a-b).join(',')
    for(const [i,b] of [...panelBody.querySelectorAll('.candidate')].entries()){
      portrait(game.keys[i]+(i>4?'Live':''),false,b.querySelector('canvas'))
      b.classList.toggle('picked',picks.includes(i))
      b.setAttribute('aria-pressed',String(picks.includes(i)))
      b.title=game.names[i]
+   }
+   for(const [n,btn] of [...panelBody.querySelectorAll('#presets button')].entries()){
+     const k=presets[n].slice().sort((a,b)=>a-b).join(',')
+     btn.classList.toggle('is-active',k===pickKey)
    }
    const full=picks.length===5
    $('#applyTeam').disabled=!full
@@ -3014,7 +3079,7 @@ const palette=['#ff9bbd','#89ebd7','#ffda83']
 const msgColors=['#b53661','#14726d','#935319']
 const actions=$('#keys').innerHTML
 const ticks=()=>performance.now()/1000
-let game,seed,origin=0,at=0,ev=null,trigger=0,guest=null,poses=[],tap=null,paused=false,busy=false
+let game,seed,origin=0,at=0,ev=null,trigger=0,guest=null,poses=[],tap=null,paused=false,busy=false,actLock=0
 let ending=false,memo=null,frame=0,active=false,localTitle='',popUntil=0
 let albums=[],curtains=[],curtainStart=0
 try{const items=JSON.parse(localStorage.getItem('band-night:collection:1'));if(Array.isArray(items))albums=items.filter(n=>Number.isInteger(n)&&n>=0&&n<30)}catch{}
@@ -3072,6 +3137,9 @@ function pause(value){
  if(value){at=time();paused=true;cancelAnimationFrame(frame);audio.pause()}
  else{origin=ticks();paused=false;if(active)audio.init();frame=requestAnimationFrame(loop)}
  $('.freeze').hidden=!value||panel.open
+ $('#continue').textContent=live?'继续演奏':'继续排练'
+ $('#retryGig').hidden=!live
+ $('#exitGig').hidden=!live
  tool($('#pause'),value?'start':'pause',value?'继续':'暂停')
  refresh()
 }
@@ -3179,7 +3247,10 @@ function loop(){
  frame=requestAnimationFrame(loop)
 }
 function act(key){
+ const nowMs=performance.now()
+ if(nowMs-actLock<260)return
  if(paused||busy||ending||live)return
+ actLock=nowMs
  const preferred=speaking
  dismissMember()
  const item=game.act(key,preferred)
@@ -3233,12 +3304,14 @@ $('#meters').onclick=e=>{
 }
 const lines=['“我没事。”','“灯，下一拍看我这里。”','“我们能组一辈子乐队吗？”','“有趣的女人。”','“等一下，这张我还没摆好！”','“黄瓜，要吗？”','“我就站在出口边上。”','“这里也能看见星星。”','“我还有两分钟。”','“这个角度拍得下全场！”']
 stageNode.addEventListener('pointerdown',e=>{
- if(paused||busy||panel.open||ending||game.tour?.run.pending)return
+ if(paused||busy||panel.open||ending||live||game.tour?.run.pending)return
  const box=stageNode.getBoundingClientRect(),x=384*(e.clientX-box.left)/box.width,y=216*(e.clientY-box.top)/box.height
- let i=-1,best=29
+ let i=-1,best=46
  poses.forEach((p,j)=>{
-   if(p.gone)return
-   const d=Math.hypot(x-p.x,y-p.y+Math.max(0,p.jump)+20)
+   if(!p||p.gone)return
+   const dBody=Math.hypot(x-p.x,y-(p.y-Math.max(0,p.jump)-16))
+   const dTag=Math.hypot(x-p.x,y-(p.y+8))
+   const d=Math.min(dBody,dTag)
    if(d<best){best=d;i=j}
  })
  if(i<0)return
@@ -3268,13 +3341,23 @@ function replayTicket(id,title){
  }
  draw()
 }
-$('#album').onclick=()=>{
+function openAlbum(page=0){
+ if(live)return
  const endings=game.tour?game.endings.slice():game.endings.concat(createBand(()=>0,true).tour.prizes)
  endings.push(['同一首歌，同一排座位'],['技术性避免事故'])
  const tips=['三项都到 75','重力和离谱到 75','演奏和离谱到 75','重力达到 75','离谱达到 75','演奏达到 75','演奏春日影，三项低于 75','两种模式均可，连续送两次黄瓜立即谢幕','邀请三位不同的队外嘉宾','三项都不到 75','拿满九星','三项达标演压轴曲','七天完成七组合演','累计六星以上','两首离谱曲都达标','完成一次巡演','提前沟通或用 CRYCHIC 演春日影','演奏不超过 20 时演春日影']
  for(const x of game.extras){endings.push([x.title,x.body]);tips.push(x.hint)}
- show('演出票根 · '+albums.length+' / 30','<p>排练 01–10、17–18　·　巡演 11–16<br>阵容 19–26　·　隐藏谢幕 08、27–30<br>点亮的票根可以重看谢幕演出。</p>'+endings.map(([a,b],i)=>'<button class="line" data-choose="'+i+'" '+(albums.includes(i)?'':'disabled')+'><b>№ '+String(i+1).padStart(2,'0')+'</b><span>'+(albums.includes(i)?a+'　▶':'线索 · '+tips[i])+'</span></button>').join('')+(game.state.turn?'<h3>本局记录</h3>'+logs():''),k=>replayTicket(+k,endings[+k][0]))
+ const perPage=6,totalPages=Math.ceil(endings.length/perPage)
+ const p=Math.max(0,Math.min(totalPages-1,page))
+ const start=p*perPage,slice=endings.slice(start,start+perPage)
+ const pager='<div class="pager-bar"><button class="pager-btn" data-choose="prev" '+(p<=0?'disabled':'')+'>‹ 上一页</button><span class="pager-info">第 '+(p+1)+' / '+totalPages+' 页</span><button class="pager-btn" data-choose="next" '+(p>=totalPages-1?'disabled':'')+'>下一页 ›</button></div>'
+ show('演出票根 · '+albums.length+' / 30','<p>排练 01–10、17–18　·　巡演 11–16<br>阵容 19–26　·　隐藏谢幕 08、27–30<br>点亮的票根可以重看谢幕演出。</p>'+slice.map(([a],idx)=>{const i=start+idx;return '<button class="line" data-choose="'+i+'" '+(albums.includes(i)?'':'disabled')+'><b>№ '+String(i+1).padStart(2,'0')+'</b><span>'+(albums.includes(i)?a+'　▶':'线索 · '+tips[i])+'</span></button>'}).join('')+pager+(game.state.turn?'<h3>本局记录</h3>'+logs():''),k=>{
+   if(k==='prev'){close();openAlbum(p-1);return}
+   if(k==='next'){close();openAlbum(p+1);return}
+   replayTicket(+k,endings[+k][0])
+ })
 }
+$('#album').onclick=()=>openAlbum(0)
 $('#help').onclick=()=>{
  show('排练手册',(game.tour?'<p><strong>每天三个行动点，七天三场演出。</strong> 按搭档提示顺序行动，完成后得到对应的印章。点搭档换组，点歌单看解锁条件。登台时计算额外的阵容加成。第 3、5、7 天排练结束后选曲，每首歌只能唱一次。</p><p>选曲后，音符落到亮线时按 D F J K 或点对应轨道。菱形表示双键同按。完美得 100 分，良好 70 分，空拍扣 25 分，按总音符数计算准确率。空格暂停。</p>':'<p><strong>三天，九次行动。</strong></p>')+'<p>点「阵容」从十人中选五人，立即切换排练成员和舞台。每天一组搭档，点头像自选。当前五人内完成两组搭档心愿，可花一次行动发动全员合演。完成全员合演后，原班五人登台的准确率要求降低 10 个百分点，正常谢幕时额外获得阵容票根。提前谢幕只获得彩蛋票根。<br>点左上角切换模式。<br>每次靠近、合奏或整活都会抽到一个事件。连续重复会减少收益。单项达到 60 和 85 后增长放缓。最近三次行动集齐靠近点、合奏、整活，会获得三项轮换加成。道具和嘉宾可以接出特殊演出。</p><p>点状态条查看规律。离谱达到 100 后，点离谱条选「继续发疯」就能让观众一起飞。点搭档栏可以直接执行下一步。点小人听对白、查看行动，不花行动点。点三次素世试试。选定一项角色行动消耗一次。</p><p>《春日影》仅 MyGO!!!!! 与 CRYCHIC 可演，每局一次。两人在台下时，可以提前沟通留住她们。演奏不超过 20 时还有另一个分支。离场后，丰川祥子和若叶睦本局不再返回。</p><p><strong>演出声音</strong><br>各队歌单使用默认伴奏或本地音频，未内置原曲。《春日影》默认使用吉他提示音。可选本机音频的前 4.5 秒，文件只在浏览器内播放。</p><button class="line" data-choose="pick">选择本地音频</button><button class="line" data-choose="clear">恢复原创提示音</button><small id="clip"></small>',key=>{
    if(key==='pick')$('#music').click()
@@ -3290,6 +3373,7 @@ $('#music').onchange=async e=>{
  if(paused)audio.pause()
 }
 $('#reset').onclick=()=>{
+ if(live)return
  if(!game.state.turn||ending){reset();return}
  show('重新排练','<p>本局进度会清空，收集到的票根会保留。</p><button class="primary" data-choose="yes">从第一天重开</button><button class="line" data-choose="no">继续本局</button>',k=>{close();if(k==='yes')reset()})
 }

@@ -32,7 +32,13 @@
 <div class="screen">
 <canvas id="stage" width="1152" height="648" aria-label="点小人互动。台上依次是千早爱音、长崎素世、高松灯、椎名立希、要乐奈。台下是若叶睦和丰川祥子。"></canvas>
 <button id="coda" hidden></button>
-<div class="freeze" hidden><button id="continue">继续排练</button></div>
+<div class="freeze" hidden>
+<div class="freeze-box">
+<button id="continue">继续排练</button>
+<button id="retryGig" class="freeze-sub" hidden>重演本曲</button>
+<button id="exitGig" class="freeze-sub" hidden>退出演出</button>
+</div>
+</div>
 <div class="pop" hidden></div>
 
 </div>

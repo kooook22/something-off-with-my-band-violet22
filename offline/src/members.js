@@ -1,20 +1,25 @@
 const presets=[
- [4,0,2,1,3],[5,8,7,9,6],[2,1,0,5,6],[0,1,2,6,7],[3,4,5,7,8]
+ [4,0,2,1,3],[5,8,7,9,6],[2,1,0,5,6],[0,1,2,6,7],[3,4,5,7,8],[0,1,2,3,8],[0,2,3,4,5],[0,2,4,5,9]
 ]
-const instruments=['贝斯','鼓手','主唱','吉他','吉他','吉他','键盘','主唱 / 吉他','贝斯','鼓手']
+const instruments=['贝斯','鼓手','主唱','吉他','吉他','吉他','键盘','主唱','贝斯','鼓手']
 function lineupMenu(back=false){
  const t=game.band
  if(!t||busy||live||ending)return
  let picks=t.run.lineup.slice()
  const gone=i=>game.state.left&&(i===5||i===6)
- const grid=game.names.map((name,i)=>'<button data-choose="'+i+'" class="candidate" '+(gone(i)?'disabled':'')+'><canvas width="48" height="48"></canvas><span>'+nick[i]+'</span><small>'+(gone(i)?'已离场':instruments[i])+'</small></button>').join('')
+ const grid=game.names.map((name,i)=>'<button data-choose="'+i+'" class="candidate" '+(gone(i)?'disabled':'')+'><div class="cand-av"><canvas width="48" height="48"></canvas><span class="cand-check">✓</span></div><span>'+nick[i]+'</span><small>'+(gone(i)?'已离场':instruments[i])+'</small></button>').join('')
  const bar=presets.map((preset,n)=>'<button data-choose="set'+n+'" '+(preset.some(gone)?'disabled':'')+'>'+t.team(preset).title+'</button>').join('')
  function paint(){
+   const pickKey=picks.slice().sort((a,b)=>a-b).join(',')
    for(const [i,b] of [...panelBody.querySelectorAll('.candidate')].entries()){
      portrait(game.keys[i]+(i>4?'Live':''),false,b.querySelector('canvas'))
      b.classList.toggle('picked',picks.includes(i))
      b.setAttribute('aria-pressed',String(picks.includes(i)))
      b.title=game.names[i]
+   }
+   for(const [n,btn] of [...panelBody.querySelectorAll('#presets button')].entries()){
+     const k=presets[n].slice().sort((a,b)=>a-b).join(',')
+     btn.classList.toggle('is-active',k===pickKey)
    }
    const full=picks.length===5
    $('#applyTeam').disabled=!full

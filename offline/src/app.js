@@ -8,7 +8,7 @@ const palette=['#ff9bbd','#89ebd7','#ffda83']
 const msgColors=['#b53661','#14726d','#935319']
 const actions=$('#keys').innerHTML
 const ticks=()=>performance.now()/1000
-let game,seed,origin=0,at=0,ev=null,trigger=0,guest=null,poses=[],tap=null,paused=false,busy=false
+let game,seed,origin=0,at=0,ev=null,trigger=0,guest=null,poses=[],tap=null,paused=false,busy=false,actLock=0
 let ending=false,memo=null,frame=0,active=false,localTitle='',popUntil=0
 let albums=[],curtains=[],curtainStart=0
 try{const items=JSON.parse(localStorage.getItem('band-night:collection:1'));if(Array.isArray(items))albums=items.filter(n=>Number.isInteger(n)&&n>=0&&n<30)}catch{}
@@ -66,6 +66,9 @@ function pause(value){
  if(value){at=time();paused=true;cancelAnimationFrame(frame);audio.pause()}
  else{origin=ticks();paused=false;if(active)audio.init();frame=requestAnimationFrame(loop)}
  $('.freeze').hidden=!value||panel.open
+ $('#continue').textContent=live?'继续演奏':'继续排练'
+ $('#retryGig').hidden=!live
+ $('#exitGig').hidden=!live
  tool($('#pause'),value?'start':'pause',value?'继续':'暂停')
  refresh()
 }
@@ -173,7 +176,10 @@ function loop(){
  frame=requestAnimationFrame(loop)
 }
 function act(key){
+ const nowMs=performance.now()
+ if(nowMs-actLock<260)return
  if(paused||busy||ending||live)return
+ actLock=nowMs
  const preferred=speaking
  dismissMember()
  const item=game.act(key,preferred)
@@ -227,12 +233,14 @@ $('#meters').onclick=e=>{
 }
 const lines=['“我没事。”','“灯，下一拍看我这里。”','“我们能组一辈子乐队吗？”','“有趣的女人。”','“等一下，这张我还没摆好！”','“黄瓜，要吗？”','“我就站在出口边上。”','“这里也能看见星星。”','“我还有两分钟。”','“这个角度拍得下全场！”']
 stageNode.addEventListener('pointerdown',e=>{
- if(paused||busy||panel.open||ending||game.tour?.run.pending)return
+ if(paused||busy||panel.open||ending||live||game.tour?.run.pending)return
  const box=stageNode.getBoundingClientRect(),x=384*(e.clientX-box.left)/box.width,y=216*(e.clientY-box.top)/box.height
- let i=-1,best=29
+ let i=-1,best=46
  poses.forEach((p,j)=>{
-   if(p.gone)return
-   const d=Math.hypot(x-p.x,y-p.y+Math.max(0,p.jump)+20)
+   if(!p||p.gone)return
+   const dBody=Math.hypot(x-p.x,y-(p.y-Math.max(0,p.jump)-16))
+   const dTag=Math.hypot(x-p.x,y-(p.y+8))
+   const d=Math.min(dBody,dTag)
    if(d<best){best=d;i=j}
  })
  if(i<0)return
@@ -262,13 +270,23 @@ function replayTicket(id,title){
  }
  draw()
 }
-$('#album').onclick=()=>{
+function openAlbum(page=0){
+ if(live)return
  const endings=game.tour?game.endings.slice():game.endings.concat(createBand(()=>0,true).tour.prizes)
  endings.push(['同一首歌，同一排座位'],['技术性避免事故'])
  const tips=['三项都到 75','重力和离谱到 75','演奏和离谱到 75','重力达到 75','离谱达到 75','演奏达到 75','演奏春日影，三项低于 75','两种模式均可，连续送两次黄瓜立即谢幕','邀请三位不同的队外嘉宾','三项都不到 75','拿满九星','三项达标演压轴曲','七天完成七组合演','累计六星以上','两首离谱曲都达标','完成一次巡演','提前沟通或用 CRYCHIC 演春日影','演奏不超过 20 时演春日影']
  for(const x of game.extras){endings.push([x.title,x.body]);tips.push(x.hint)}
- show('演出票根 · '+albums.length+' / 30','<p>排练 01–10、17–18　·　巡演 11–16<br>阵容 19–26　·　隐藏谢幕 08、27–30<br>点亮的票根可以重看谢幕演出。</p>'+endings.map(([a,b],i)=>'<button class="line" data-choose="'+i+'" '+(albums.includes(i)?'':'disabled')+'><b>№ '+String(i+1).padStart(2,'0')+'</b><span>'+(albums.includes(i)?a+'　▶':'线索 · '+tips[i])+'</span></button>').join('')+(game.state.turn?'<h3>本局记录</h3>'+logs():''),k=>replayTicket(+k,endings[+k][0]))
+ const perPage=6,totalPages=Math.ceil(endings.length/perPage)
+ const p=Math.max(0,Math.min(totalPages-1,page))
+ const start=p*perPage,slice=endings.slice(start,start+perPage)
+ const pager='<div class="pager-bar"><button class="pager-btn" data-choose="prev" '+(p<=0?'disabled':'')+'>‹ 上一页</button><span class="pager-info">第 '+(p+1)+' / '+totalPages+' 页</span><button class="pager-btn" data-choose="next" '+(p>=totalPages-1?'disabled':'')+'>下一页 ›</button></div>'
+ show('演出票根 · '+albums.length+' / 30','<p>排练 01–10、17–18　·　巡演 11–16<br>阵容 19–26　·　隐藏谢幕 08、27–30<br>点亮的票根可以重看谢幕演出。</p>'+slice.map(([a],idx)=>{const i=start+idx;return '<button class="line" data-choose="'+i+'" '+(albums.includes(i)?'':'disabled')+'><b>№ '+String(i+1).padStart(2,'0')+'</b><span>'+(albums.includes(i)?a+'　▶':'线索 · '+tips[i])+'</span></button>'}).join('')+pager+(game.state.turn?'<h3>本局记录</h3>'+logs():''),k=>{
+   if(k==='prev'){close();openAlbum(p-1);return}
+   if(k==='next'){close();openAlbum(p+1);return}
+   replayTicket(+k,endings[+k][0])
+ })
 }
+$('#album').onclick=()=>openAlbum(0)
 $('#help').onclick=()=>{
  show('排练手册',(game.tour?'<p><strong>每天三个行动点，七天三场演出。</strong> 按搭档提示顺序行动，完成后得到对应的印章。点搭档换组，点歌单看解锁条件。登台时计算额外的阵容加成。第 3、5、7 天排练结束后选曲，每首歌只能唱一次。</p><p>选曲后，音符落到亮线时按 D F J K 或点对应轨道。菱形表示双键同按。完美得 100 分，良好 70 分，空拍扣 25 分，按总音符数计算准确率。空格暂停。</p>':'<p><strong>三天，九次行动。</strong></p>')+'<p>点「阵容」从十人中选五人，立即切换排练成员和舞台。每天一组搭档，点头像自选。当前五人内完成两组搭档心愿，可花一次行动发动全员合演。完成全员合演后，原班五人登台的准确率要求降低 10 个百分点，正常谢幕时额外获得阵容票根。提前谢幕只获得彩蛋票根。<br>点左上角切换模式。<br>每次靠近、合奏或整活都会抽到一个事件。连续重复会减少收益。单项达到 60 和 85 后增长放缓。最近三次行动集齐靠近点、合奏、整活，会获得三项轮换加成。道具和嘉宾可以接出特殊演出。</p><p>点状态条查看规律。离谱达到 100 后，点离谱条选「继续发疯」就能让观众一起飞。点搭档栏可以直接执行下一步。点小人听对白、查看行动，不花行动点。点三次素世试试。选定一项角色行动消耗一次。</p><p>《春日影》仅 MyGO!!!!! 与 CRYCHIC 可演，每局一次。两人在台下时，可以提前沟通留住她们。演奏不超过 20 时还有另一个分支。离场后，丰川祥子和若叶睦本局不再返回。</p><p><strong>演出声音</strong><br>各队歌单使用默认伴奏或本地音频，未内置原曲。《春日影》默认使用吉他提示音。可选本机音频的前 4.5 秒，文件只在浏览器内播放。</p><button class="line" data-choose="pick">选择本地音频</button><button class="line" data-choose="clear">恢复原创提示音</button><small id="clip"></small>',key=>{
    if(key==='pick')$('#music').click()
@@ -284,6 +302,7 @@ $('#music').onchange=async e=>{
  if(paused)audio.pause()
 }
 $('#reset').onclick=()=>{
+ if(live)return
  if(!game.state.turn||ending){reset();return}
  show('重新排练','<p>本局进度会清空，收集到的票根会保留。</p><button class="primary" data-choose="yes">从第一天重开</button><button class="line" data-choose="no">继续本局</button>',k=>{close();if(k==='yes')reset()})
 }

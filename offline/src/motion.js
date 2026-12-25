@@ -90,9 +90,9 @@ function createMotion(brush) {
    const seats=show.team?.seats||[5,6]
    const present=new Set(order)
    for(let j=0;j<2;j++){
-     const p=poses[5+j],id=seats[j]??(5+j)
+     const p=poses[5+j],id=seats[j]
+     if(left||id==null||present.has(id)){p.person=id??(5+j);p.gone=true;continue}
      p.person=id
-     if(left){p.gone=true;continue}
      present.add(id)
      if(show.tap?.i===id)p.jump+=10*sin(pi*sat((t-show.tap.time)/.52))
    }

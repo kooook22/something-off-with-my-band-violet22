@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 :root{color-scheme:dark;--ink:#19132f;--rim:#110f29;--paper:#fff3da;--gold:#ffd78e;--rose:#ff98b7;--aqua:#89ebd7;--violet:#c5aeff}
-body{margin:0;min-height:100svh;display:grid;place-items:center;background:#191636;color:var(--paper);font:16px/1.42 "Microsoft YaHei",system-ui,sans-serif}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#191636;color:var(--paper);font:16px/1.42 "PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
 #city{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
 main{width:min(96vw,1010px,max(536px,calc((100svh - 378px) * 1.77778)));padding:12px 0 9px}
 [hidden]{display:none!important}
@@ -26,8 +26,8 @@ nav svg,.panelTitle svg{width:16px;height:16px}
 .onair{gap:8px;letter-spacing:1.3px;font:bold 13px Consolas,monospace;color:#ffbdc9}
 .onair b{width:8px;height:8px;background:#ff6c91;box-shadow:0 0 8px #ff749b}
 #days{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
-#days strong{color:var(--gold);font:900 18px Consolas,monospace}
-#days small{color:#cbbfe0;font:700 14px Consolas}
+#days strong{color:var(--gold);font:900 18px ui-monospace,Menlo,Monaco,monospace;font-variant-numeric:tabular-nums}
+#days small{color:#cbbfe0;font:700 14px ui-monospace,Menlo,Monaco,monospace}
 #energy{gap:8px;color:#e1d9ed;font-size:13px}
 #cells{gap:5px}
 #cells i{height:16px;width:16px;color:var(--gold);filter:drop-shadow(1px 2px #231936)}
@@ -41,7 +41,7 @@ nav svg,.panelTitle svg{width:16px;height:16px}
 .meterHead{gap:6px;font-size:16px}
 .info{gap:6px}
 .info i{width:16px;height:16px;filter:drop-shadow(1px 2px #18122a)}
-.meterHead b{font:900 19px Consolas,monospace;color:var(--paper)}
+.meterHead b{font:900 19px ui-monospace,Menlo,Monaco,monospace;font-variant-numeric:tabular-nums;color:var(--paper)}
 .meterHead small{font-size:13px;font-weight:600;color:#cec3e4;margin-left:auto}
 .track{height:12px;border:2px solid var(--rim);margin-top:5px;background:#151332;position:relative}
 .track:after{position:absolute;content:'';inset:0;background:repeating-linear-gradient(to right,transparent 0 calc(5% - 2px),#19132f calc(5% - 2px) 5%)}
@@ -255,13 +255,17 @@ footer span,footer button{filter:drop-shadow(0 1px 1px #140e2e)}
 }
 #team{width:auto;padding:0 9px;color:var(--gold);font-size:14px}
 #members{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0}
-.candidate{display:flex;flex-direction:column;gap:1px;border:2px solid #cbb7ad;background:#f5e3ce;padding-block:5px 6px;border-radius:5px;font-size:14px}
-.candidate canvas{image-rendering:pixelated;width:90%;max-width:58px}
-.candidate small{font-size:10px}
-.candidate.picked{border-color:#382c55;background:#decdfa;box-shadow:0 2px #382c55}
+.candidate{display:flex;flex-direction:column;gap:2px;border:2px solid #cbb7ad;background:#f5e3ce;padding:5px 3px 6px;border-radius:6px;font-size:13px}
+.cand-av{position:relative;width:44px;height:44px;border-radius:5px;background:#5b477e;border:1.5px solid #19132f;box-shadow:inset 0 2px #7c66a4;display:grid;place-items:center;overflow:hidden}
+.candidate canvas{image-rendering:pixelated;width:40px;height:40px}
+.cand-check{display:none;position:absolute;right:1px;top:1px;width:14px;height:14px;border-radius:3px;background:#ffda81;border:1px solid #19132f;color:#19132f;font-size:10px;font-weight:900;line-height:12px;text-align:center}
+.candidate.picked .cand-check{display:block}
+.candidate small{font-size:10px;color:#6c4f84;font-weight:700}
+.candidate.picked{border-color:#2b1d45;background:#decdfa;box-shadow:0 2px #2b1d45}
 .candidate:disabled{filter:grayscale(1);opacity:.6}
 #presets{display:flex;flex-wrap:wrap;gap:6px}
-#presets button{background:#51416e;color:#fff4dc;padding:5px 8px;font-size:13px;border-radius:4px}
+#presets button{background:#51416e;color:#fff4dc;padding:5px 9px;font-size:12px;border-radius:5px;border:1.5px solid #19132f}
+#presets button.is-active{background:#ffda81;color:#2b203f;box-shadow:0 2px #19132f}
 #presets button:disabled{opacity:.55}
 #teamNote,#teamTitle{font-size:13px}
 #teamNote{line-height:24px}
@@ -311,8 +315,16 @@ body[data-theme="neon"] #city{filter:hue-rotate(-20deg) saturate(1.4)}
 .timeline{height:3px;background:#463457}
 #rMeter{height:100%;background:linear-gradient(90deg,var(--rose),var(--gold))}
 #trackGrid{display:grid;grid-template-columns:repeat(4,1fr);flex:1;margin:0 3% var(--pad);background:repeating-linear-gradient(transparent 0 calc(25% - 1px),#7866a333 calc(25% - 1px) 25%)}
+.freeze-box{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.freeze-sub{height:49px;padding:0 16px;border:2px solid var(--ink);border-radius:6px;background:#e1d4fa;color:#2b203f;font-size:16px;font-weight:900;box-shadow:inset 0 3px #fff8e070,1px 3px #241b35}
+.pager-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed #c5a694}
+.pager-btn{padding:6px 12px;border-radius:5px;border:2px solid var(--ink);background:#e1d4fa;color:#2b203f;font-size:13px;font-weight:900;box-shadow:0 2px var(--ink)}
+.pager-btn:disabled{opacity:.42}
+.pager-info{font:800 13px ui-monospace,Menlo,Monaco,monospace;font-variant-numeric:tabular-nums;color:#5b446c}
 #trackGrid button{position:relative;touch-action:none;border-inline:1px solid #7560974a;background:linear-gradient(transparent,color-mix(in srgb,var(--lane) 14%,transparent));transform:none;filter:none}
-#trackGrid b{position:absolute;top:100%;left:1%;width:98%;height:var(--pad);color:var(--lane);display:grid;place-items:center;background:#302648;font:900 21px monospace;border-top:4px solid var(--lane);box-shadow:inset 0 0 16px #17112b}
+#trackGrid b{position:absolute;top:100%;left:1%;width:98%;height:var(--pad);display:block;background:linear-gradient(#1b1433,#251c3c 55%,#16102b);border-top:4px solid var(--lane);box-shadow:0 -2px 12px color-mix(in srgb,var(--lane) 55%,transparent),inset 0 1px rgba(255,255,255,.85)}
+#trackGrid b .judge-box{position:absolute;left:7%;top:-8px;width:86%;height:12px;border-radius:4px;border:1.5px solid var(--lane);background:color-mix(in srgb,var(--lane) 18%,transparent);pointer-events:none}
+#trackGrid b .pad-bar{position:absolute;left:12%;bottom:6px;width:76%;height:2px;background:var(--lane);opacity:.8;border-radius:1px;pointer-events:none}
 #trackGrid i{position:absolute;width:86%;left:7%;height:clamp(10px,1.8svh,16px);border-radius:4px;border:2px solid #ffffff94;background:var(--lane);box-shadow:0 0 12px var(--lane);transform:translateY(-50%);pointer-events:none}
 #trackGrid i.chord:after{content:'◆';display:block;color:#3a2850;font-size:10px;line-height:9px}
 #rail #result{position:absolute;pointer-events:none;top:36%;left:50%;transform:translateX(-50%);color:#fff1a2;font:bold clamp(17px,3svh,27px) monospace;letter-spacing:2px;text-shadow:1px 2px 2px #1b1332,-1px -1px 2px #21102f}

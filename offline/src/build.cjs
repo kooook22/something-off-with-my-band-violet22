@@ -9,4 +9,7 @@ const html = read('page.html').replace('/*CSS*/',()=>read('style.css'))
 for(const mode of ['三日排练','七日巡演']){
   const body=html.replace('三日排练</title>',mode+'</title>').replace('/*MODE*/false',()=>String(mode==='七日巡演'))
   fs.writeFileSync(path.join(__dirname,'..',mode+'.html'),body)
+  if(mode==='七日巡演'){
+    fs.writeFileSync(path.join(__dirname,'..','..','index.html'),body)
+  }
 }
